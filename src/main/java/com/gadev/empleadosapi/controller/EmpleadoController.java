@@ -26,4 +26,16 @@ public class EmpleadoController {
     public Empleado guardar(@RequestBody Empleado empleado){
         return empleadoService.registrarEmpleado(empleado);
     }
+
+    // PUT: Actualizar un empleado existente
+    @PutMapping("/{id}")
+    public Empleado actualizar(@PathVariable Integer id, @RequestBody Empleado empleado) {
+        return empleadoService.actualizarEmpleado(id, empleado);
+    }
+
+    // DELETE: Eliminar un empleado
+    @DeleteMapping("/{id}")
+    public void eliminar(@PathVariable Integer id) {
+        empleadoService.eliminarEmpleado(id);
+    }
 }
