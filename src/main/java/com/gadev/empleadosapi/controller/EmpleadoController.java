@@ -1,11 +1,8 @@
 package com.gadev.empleadosapi.controller;
 
 import com.gadev.empleadosapi.model.Empleado;
-import com.gadev.empleadosapi.repository.EmpleadoRepository;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import com.gadev.empleadosapi.service.EmpleadoService;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
@@ -13,20 +10,20 @@ import java.util.List;
 @RequestMapping("/api/empleados")
 public class EmpleadoController {
 
-    private final EmpleadoRepository repo;
+    private final EmpleadoService empleadoService;
 
-    public EmpleadoController(EmpleadoRepository repo) {
-        this.repo = repo;
+    public EmpleadoController(EmpleadoService empleadoService) {
+        this.empleadoService = empleadoService;
     }
 
     //
     @GetMapping
     public List<Empleado> listar(){
-        return repo.findAll();
+        return empleadoService.obtenerTodosLosEmpleados();
     }
 
     @PostMapping
-    public Empleado guardar(Empleado empleado){
-        return repo.save(empleado);
+    public Empleado guardar(@RequestBody Empleado empleado){
+        return empleadoService.registrarEmpleado(empleado);
     }
 }
