@@ -65,6 +65,10 @@ public class Empleado {
         this.salario = salario;
     }
 
+    public void setFecha_contratacion(LocalDate fecha_contratacion) {
+        this.fecha_contratacion = fecha_contratacion;
+    }
+
     @Override
     public String toString() {
        return "Empleado[ id: " +

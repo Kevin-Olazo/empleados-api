@@ -29,4 +29,18 @@ public class EmpleadoService  {
         }
         return empleadoRepository.save(empleado);
     }
+
+    public Empleado actualizarEmpleado(Integer id, Empleado empleadoActualizado) {
+        //
+        return empleadoRepository.findById(id)
+                .map(empleadoExistente -> {
+                    empleadoExistente.setNombre(empleadoActualizado.getNombre());
+                    empleadoExistente.setPuesto(empleadoActualizado.getPuesto());
+                    empleadoExistente.setSalario(empleadoActualizado.getSalario());
+                    empleadoExistente.setFecha_contratacion(empleadoActualizado.getFecha_contratacion());
+
+                    return empleadoRepository.save(empleadoExistente);
+                })
+                .orElseThrow(() -> new RuntimeException("Empleado no encontrado con ID: " + id));
+    }
 }
